@@ -156,31 +156,34 @@ Phương pháp xác định công thức đa thức tối tiểu bằng hình �
 ## Trường hợp $n=3$ (8 ô)
 Mỗi ô ứng với một bộ giá trị $xyz$. Thứ tự cột sắp sao cho hai cột cạnh nhau chỉ khác một biến: $x\bar y\to xy\to\bar xy\to\bar x\bar y\to x\bar y$.
 
-| | $x\bar y$ | $xy$ | $\bar xy$ | $\bar x\bar y$ |
-|:-:|:-:|:-:|:-:|:-:|
-| $z$ | 101 | 111 | 011 | 001 |
-| $\bar z$ | 100 | 110 | 010 | 000 |
+| | $x$ | $x$ | $\bar{x}$ | $\bar{x}$ | |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $z$ | 101 | 111 | 011 | 001 | $z$ |
+| $\bar{z}$ | 100 | 110 | 010 | 000 | $\bar{z}$ |
+| | $\bar{y}$ | $y$ | $y$ | $\bar{y}$ | |
 
 **Quy tắc kề nhau:** hai ô kề nhau nếu chỉ lệch nhau một biến duy nhất, kể cả ô đầu và ô cuối của cùng một hàng/cột (ví dụ $101$ và $001$ chỉ khác $x$).
 
 **Ví dụ:** Kar của $f(x,y,z)=xy\lor\bar x\bar yz$: đơn thức $xy$ chiếm cột $xy$ (2 ô), đơn thức $\bar x\bar yz$ chiếm 1 ô.
 
-| | $x\bar y$ | $xy$ | $\bar xy$ | $\bar x\bar y$ |
-|:-:|:-:|:-:|:-:|:-:|
-| $z$ | 0 | 1 | 0 | 1 |
-| $\bar z$ | 0 | 1 | 0 | 0 |
+| | $x$ | $x$ | $\bar{x}$ | $\bar{x}$ | |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $z$ | 0 | 1 | 0 | 1 | $z$ |
+| $\bar{z}$ | 0 | 1 | 0 | 0 | $\bar{z}$ |
+| | $\bar{y}$ | $y$ | $y$ | $\bar{y}$ | |
 
 - Đơn thức 3 biến chiếm 1 ô; đơn thức 2 biến chiếm 2 ô kề nhau; đơn thức càng ngắn càng chiếm nhiều ô.
 
 ## Trường hợp $n=4$ (16 ô)
 Hàng: $z\bar t,\ zt,\ \bar zt,\ \bar z\bar t$; cột: $x\bar y,\ xy,\ \bar xy,\ \bar x\bar y$.
 
-| | $x\bar y$ | $xy$ | $\bar xy$ | $\bar x\bar y$ |
-|:-:|:-:|:-:|:-:|:-:|
-| $z\bar t$ | 1010 | 1110 | 0110 | 0010 |
-| $zt$ | 1011 | 1111 | 0111 | 0011 |
-| $\bar zt$ | 1001 | 1101 | 0101 | 0001 |
-| $\bar z\bar t$ | 1000 | 1100 | 0100 | 0000 |
+| | $x$ | $x$ | $\bar{x}$ | $\bar{x}$ | |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $z$ | 1010 | 1110 | 0110 | 0010 | $\bar{t}$ |
+| $z$ | 1011 | 1111 | 0111 | 0011 | $t$ |
+| $\bar{z}$ | 1001 | 1101 | 0101 | 0001 | $t$ |
+| $\bar{z}$ | 1000 | 1100 | 0100 | 0000 | $\bar{t}$ |
+| | $\bar{y}$ | $y$ | $y$ | $\bar{y}$ | |
 
 Mỗi ô có đúng 4 ô kề (bằng số biến), kể cả kề "vòng quanh" (cột đầu – cột cuối, hàng đầu – hàng cuối). Có thể hình dung bìa được cuộn thành hình xuyến. Ví dụ ô $1010$ kề với $1110,\ 0010,\ 1011,\ 1000$.
 
@@ -212,12 +215,14 @@ Hiểu đơn giản: tế bào lớn là vòng gom không thể mở rộng thê
 
 **Ví dụ:** $\operatorname{Kar}(f)$ sau có 6 tế bào lớn:
 
-| | $x\bar y$ | $xy$ | $\bar xy$ | $\bar x\bar y$ |
-|:-:|:-:|:-:|:-:|:-:|
-| $z\bar t$ | 1 | 1 | 0 | 1 |
-| $zt$ | 1 | 1 | 0 | 1 |
-| $\bar zt$ | 0 | 1 | 1 | 0 |
-| $\bar z\bar t$ | 1 | 1 | 0 | 1 |
+| | $x$ | $x$ | $\bar{x}$ | $\bar{x}$ | |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $z$ | 1 | 1 | 0 | 1 | $\bar{t}$ |
+| $z$ | 1 | 1 | 0 | 1 | $t$ |
+| $\bar{z}$ | 0 | 1 | 1 | 0 | $t$ |
+| $\bar{z}$ | 1 | 1 | 0 | 1 | $\bar{t}$ |
+| | **$\bar{y}$** | **$y$** | **$y$** | **$\bar{y}$** | |
+
 
 1. $xz$ (4 ô ở góc trên trái)
 2. $\bar yz$ (cột đầu và cột cuối, 2 hàng $z$)
@@ -240,51 +245,65 @@ Chú ý: 4 góc của bìa kề nhau từng đôi một nên gom được thành
 ### Ví dụ 1
 Tìm công thức đa thức tối tiểu của $f=xyzt\lor x\bar y\lor x\bar z\lor yz\lor xy\bar z\lor xy\bar t$.
 
-**B1.** Kar$(f)$ gồm 10 ô:
+**B1.** $\operatorname{Kar}(f)$ gồm 10 ô:
 
-| | $x\bar y$ | $xy$ | $\bar xy$ | $\bar x\bar y$ |
-|:-:|:-:|:-:|:-:|:-:|
-| $z\bar t$ | 1 | 1 | 1 | 0 |
-| $zt$ | 1 | 1 | 1 | 0 |
-| $\bar zt$ | 1 | 1 | 0 | 0 |
-| $\bar z\bar t$ | 1 | 1 | 0 | 0 |
+| | $x$ | $x$ | $\bar{x}$ | $\bar{x}$ | |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $z$ | 1 | 1 | 1 | 0 | $\bar{t}$ |
+| $z$ | 1 | 1 | 1 | 0 | $t$ |
+| $\bar{z}$ | 1 | 1 | 0 | 0 | $t$ |
+| $\bar{z}$ | 1 | 1 | 0 | 0 | $\bar{t}$ |
+| | **$\bar{y}$** | **$y$** | **$y$** | **$\bar{y}$** | |
+
 
 **B2.** Tế bào lớn: (1) $x$ (2 cột $x$, 8 ô); (2) $yz$ (4 ô).
+
 **B3.** Ô $x\bar yzt$ chỉ thuộc (1), ô $\bar xyzt$ chỉ thuộc (2) ⇒ chọn cả hai.
-**B4.** Hai tế bào này đã phủ hết Kar$(f)$.
+
+**B4.** Hai tế bào này đã phủ hết $\operatorname{Kar}(f)$.
+
 **B5.** $f=x\lor yz$.
 
 ### Ví dụ 2
 Tìm các công thức đa thức tối tiểu của $f=\bar yzt\lor\bar y\bar z\bar t\lor y\bar z\bar t\lor xyzt\lor\bar xz\bar t$.
 
-**B1.** Kar$(f)$ gồm 9 ô:
+**B1.** $\operatorname{Kar}(f)$ gồm 9 ô:
 
-| | $x\bar y$ | $xy$ | $\bar xy$ | $\bar x\bar y$ |
-|:-:|:-:|:-:|:-:|:-:|
-| $z\bar t$ | 0 | 0 | 1 | 1 |
-| $zt$ | 1 | 1 | 0 | 1 |
-| $\bar zt$ | 0 | 0 | 0 | 0 |
-| $\bar z\bar t$ | 1 | 1 | 1 | 1 |
+| | $x$ | $x$ | $\bar{x}$ | $\bar{x}$ | |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $z$ | 0 | 0 | 1 | 1 | $\bar{t}$ |
+| $z$ | 1 | 1 | 0 | 1 | $t$ |
+| $\bar{z}$ | 0 | 0 | 0 | 0 | $t$ |
+| $\bar{z}$ | 1 | 1 | 1 | 1 | $\bar{t}$ |
+| | $\bar{y}$ | $y$ | $y$ | $\bar{y}$ | |
 
-**B2.** Tế bào lớn: (1) $\bar z\bar t$; (2) $\bar x\bar t$; (3) $\bar yzt$; (4) $xzt$; (5) $\bar x\bar yz$.
-**B3.** Nhất thiết phải chọn (1), (2), (4): $\bar z\bar t\lor\bar x\bar t\lor xzt$.
-**B4.** Còn ô $\bar x\bar yzt$ chưa phủ, thuộc (3) hoặc (5) ⇒ 2 cách chọn.
+**B2.** Tế bào lớn: (1) $\bar z\bar t$; (2) $\bar x\bar t$; (3) $\bar yzt$; (4) $xzt$; (5) $\bar x\bar yz$
+
+**B3** Nhất thiết phải chọn (1), (2), (4): $\bar z\bar t\lor\bar x\bar t\lor xzt$
+
+**B4.** Còn ô $\bar x\bar yzt$ chưa phủ, thuộc (3) hoặc (5) ⇒ 2 cách chọn
+
 **B5.** Hai công thức đơn giản như nhau, nên $f$ có 2 công thức đa thức tối tiểu:
 
 $$f=\bar z\bar t\lor\bar x\bar t\lor xzt\lor\bar x\bar yz\qquad f=\bar z\bar t\lor\bar x\bar t\lor xzt\lor\bar yzt$$
 
 ### Bài mẫu
-Cho $f(x,y,z,t)=\bar xy\bar zt\lor yzt\lor\bar x\bar y\bar z\bar t\lor\bar yzt\lor xyz\bar t\lor x\bar z\bar t$.
-a) Tìm dạng nối rời chính tắc. b) Tìm các công thức đa thức tối tiểu.
+Cho $f(x,y,z,t)=\bar xy\bar zt\lor yzt\lor\bar x\bar y\bar z\bar t\lor\bar yzt\lor xyz\bar t\lor x\bar z\bar t$
 
-Kar$(f)$:
+a) Tìm dạng nối rời chính tắc
 
-| | $x\bar y$ | $xy$ | $\bar xy$ | $\bar x\bar y$ |
-|:-:|:-:|:-:|:-:|:-:|
-| $z\bar t$ | 0 | 1 | 0 | 0 |
-| $zt$ | 1 | 1 | 1 | 1 |
-| $\bar zt$ | 0 | 0 | 1 | 0 |
-| $\bar z\bar t$ | 1 | 1 | 0 | 1 |
+b) Tìm các công thức đa thức tối tiểu
+
+$\operatorname{Kar}(f)$:
+
+| | $x$ | $x$ | $\bar{x}$ | $\bar{x}$ | |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $z$ | 0 | 1 | 0 | 0 | $\bar{t}$ |
+| $z$ | 1 | 1 | 1 | 1 | $t$ |
+| $\bar{z}$ | 0 | 0 | 1 | 0 | $t$ |
+| $\bar{z}$ | 1 | 1 | 0 | 1 | $\bar{t}$ |
+| | **$\bar{y}$** | **$y$** | **$y$** | **$\bar{y}$** | |
+
 
 **a)** Mỗi ô bằng 1 là một từ tối tiểu:
 
@@ -295,8 +314,12 @@ f={}&xyz\bar t\lor x\bar yzt\lor xyzt\lor\bar xyzt\lor\bar x\bar yzt\\
 \end{aligned}
 $$
 
-**b)** Các tế bào lớn: $T_1=zt$, $T_2=xyz$, $T_3=x\bar z\bar t$, $T_4=\bar xyt$, $T_5=\bar y\bar z\bar t$, $T_6=xy\bar t$.
-Nhất thiết phải chọn $T_1,T_4,T_5$. Còn 2 ô $xyz\bar t$ và $xy\bar z\bar t$ chưa phủ. Các họ phủ: $\{T_3,T_2\}$ (5 hạng tử) hoặc $\{T_6\}$ (4 hạng tử).
+**b)** Các tế bào lớn:
+$T_1=zt$, $T_2=xyz$, $T_3=x\bar z\bar t$, $T_4=\bar xyt$, $T_5=\bar y\bar z\bar t$, $T_6=xy\bar t$
+
+Nhất thiết phải chọn $T_1,T_4,T_5$. Còn 2 ô $xyz\bar t$ và $xy\bar z\bar t$ chưa phủ
+
+Các họ phủ: $\{T_3,T_2\}$ (5 hạng tử) hoặc $\{T_6\}$ (4 hạng tử).
 
 Kết quả tối tiểu:
 
@@ -397,15 +420,18 @@ Một ngôi nhà có 3 công tắc; đèn sáng khi cả 3 công tắc đều h�
 
 **Câu 8.** Cho $f(x,y,z,t)=\bar x\bar z\lor xyz\lor\bar y\bar zt\lor\bar xyt$. Vẽ $\operatorname{Kar}(f)$, tìm tất cả các tế bào lớn và công thức đa thức tối tiểu.
 
+---
+
 ### Lời giải Câu 2
 $f=0$ tại 5 bộ giá trị: $0011=\bar x\bar yzt$, $0110=\bar xyz\bar t$, $1100=xy\bar z\bar t$, $1110=xyz\bar t$, $1001=x\bar y\bar zt$; $f=1$ tại $16-5=11$ bộ còn lại.
 
-| | $x\bar y$ | $xy$ | $\bar xy$ | $\bar x\bar y$ |
-|:-:|:-:|:-:|:-:|:-:|
-| $z\bar t$ | 1 | 0 | 0 | 1 |
-| $zt$ | 1 | 1 | 1 | 0 |
-| $\bar zt$ | 0 | 1 | 1 | 1 |
-| $\bar z\bar t$ | 1 | 0 | 1 | 1 |
+| | $x$ | $x$ | $\bar{x}$ | $\bar{x}$ | |
+| :-: | :-: | :-: | :-: | :-: | :-: |
+| $z$ | 1 | 0 | 0 | 1 | $\bar{t}$ |
+| $z$ | 1 | 1 | 1 | 0 | $t$ |
+| $\bar{z}$ | 0 | 1 | 1 | 1 | $t$ |
+| $\bar{z}$ | 1 | 0 | 1 | 1 | $\bar{t}$ |
+| | **$\bar{y}$** | **$y$** | **$y$** | **$\bar{y}$** | |
 
 **a) CDNF:**
 
@@ -421,7 +447,62 @@ Nhất thiết phải chọn $T_1,T_2,T_3$. Còn ô $x\bar yzt$ chưa phủ: ch�
 
 $$f=yt\lor\bar x\bar z\lor\bar y\bar t\lor x\bar yz\qquad f=yt\lor\bar x\bar z\lor\bar y\bar t\lor xzt$$
 
-**c) Mạch** cho $f=yt\lor\bar x\bar z\lor\bar y\bar t\lor xzt$: AND ($yt$), NOT + NOT + AND ($\bar x\bar z$), NOT + NOT + AND ($\bar y\bar t$), AND 3 đầu vào ($xzt$), rồi OR 4 đầu vào. Tổng cộng: 4 cổng NOT, 4 cổng AND, 1 cổng OR.
+**c) Mạch** cho $f=yt\lor\bar x\bar z\lor\bar y\bar t\lor xzt$: AND ($yt$), NOT + NOT + AND ($\bar x\bar z$), NOT + NOT + AND ($\bar y\bar t$), AND 3 đầu vào ($xzt$), rồi OR 4 đầu vào. Tổng cộng: 4 cổng NOT, 4 cổng AND, 1 cổng OR
+
+```mermaid
+flowchart LR
+    %% Ngõ vào
+    X((x))
+    Y((y))
+    Z((z))
+    T((t))
+
+    %% Cổng NOT
+    NOT_X["NOT"]
+    NOT_Y["NOT"]
+    NOT_Z["NOT"]
+    NOT_T["NOT"]
+
+    %% Cổng AND
+    AND1["AND (yt)"]
+    AND2["AND (x̄z̄)"]
+    AND3["AND (ȳt̄)"]
+    AND4["AND (xzt)"]
+
+    %% Cổng OR đầu ra
+    OR_OUT["OR"]
+    F((f))
+
+    %% Kết nối NOT
+    X --> NOT_X
+    Y --> NOT_Y
+    Z --> NOT_Z
+    T --> NOT_T
+
+    %% Kết nối AND1: y.t
+    Y --> AND1
+    T --> AND1
+
+    %% Kết nối AND2: x̄.z̄
+    NOT_X --> AND2
+    NOT_Z --> AND2
+
+    %% Kết nối AND3: ȳ.t̄
+    NOT_Y --> AND3
+    NOT_T --> AND3
+
+    %% Kết nối AND4: x.z.t
+    X --> AND4
+    Z --> AND4
+    T --> AND4
+
+    %% Kết nối đầu ra OR
+    AND1 --> OR_OUT
+    AND2 --> OR_OUT
+    AND3 --> OR_OUT
+    AND4 --> OR_OUT
+    OR_OUT --> F
+```
 
 ### Lời giải Câu 7
 **Bước 1–2.** $A,B$: đóng $=1$, hở $=0$; đèn $Y$: sáng $=1$. $A=B=0$ thì đèn tắt (đề cho); gạt một công tắc thì đèn sáng; gạt tiếp công tắc còn lại thì đèn tắt.
@@ -455,12 +536,13 @@ Cho hàm Boole $f$ theo 4 biến $x,y,z,t$, biết $f^{-1}(0)=\{0100,1100,0001,1
 
 5 ô bằng 0: $0100=\bar xy\bar z\bar t$, $1100=xy\bar z\bar t$, $0001=\bar x\bar y\bar zt$, $1001=x\bar y\bar zt$, $0011=\bar x\bar yzt$; $16-5=11$ ô còn lại bằng 1.
 
-| | $x\bar y$ | $xy$ | $\bar xy$ | $\bar x\bar y$ |
-|:-:|:-:|:-:|:-:|:-:|
-| $z\bar t$ | 1 | 1 | 1 | 1 |
-| $zt$ | 1 | 1 | 1 | 0 |
-| $\bar zt$ | 0 | 1 | 1 | 0 |
-| $\bar z\bar t$ | 1 | 0 | 0 | 1 |
+| | $x$ | $x$ | $\bar{x}$ | $\bar{x}$ | |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $z$ | 1 | 1 | 1 | 1 | $\bar{t}$ |
+| $z$ | 1 | 1 | 1 | 0 | $t$ |
+| $\bar{z}$ | 0 | 1 | 1 | 0 | $t$ |
+| $\bar{z}$ | 1 | 0 | 0 | 1 | $\bar{t}$ |
+| | $\bar{y}$ | $y$ | $y$ | $\bar{y}$ | |
 
 **a) CDNF:**
 
@@ -485,12 +567,13 @@ Cho hàm Boole $f$ theo 4 biến $x,y,z,t$, biết $f^{-1}(1)=\{0000,0010,1000,1
 
 **Lời giải**
 
-| | $x\bar y$ | $xy$ | $\bar xy$ | $\bar x\bar y$ |
-|:-:|:-:|:-:|:-:|:-:|
-| $z\bar t$ | 1 | 1 | 0 | 1 |
-| $zt$ | 0 | 1 | 1 | 0 |
-| $\bar zt$ | 0 | 1 | 1 | 0 |
-| $\bar z\bar t$ | 1 | 0 | 0 | 1 |
+| | $x$ | $x$ | $\bar{x}$ | $\bar{x}$ | |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $z$ | 1 | 1 | 0 | 1 | $\bar{t}$ |
+| $z$ | 0 | 1 | 1 | 0 | $t$ |
+| $\bar{z}$ | 0 | 1 | 1 | 0 | $t$ |
+| $\bar{z}$ | 1 | 0 | 0 | 1 | $\bar{t}$ |
+| | $\bar{y}$ | $y$ | $y$ | $\bar{y}$ | |
 
 $0000,0010,1000,1010$ là 4 ô ở 4 góc; $0101,0111,1101,1111$ là 4 ô ở giữa; $1110$ là ô $xyz\bar t$.
 
