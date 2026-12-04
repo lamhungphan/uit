@@ -1,7 +1,5 @@
 # Bài 3B – Dò tìm lỗ hổng bảo mật thông tin: Quét mạng
 
-> Môn: Nhập môn Bảo đảm và An ninh thông tin – ThS. Tô Nguyễn Nhật Quang – Trường ĐH Công nghệ Thông tin
-
 ## Nội dung bài học
 
 - Quét hệ thống mạng

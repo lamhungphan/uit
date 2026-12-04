@@ -1,7 +1,5 @@
 # Bài 3A – Dò tìm lỗ hổng bảo mật thông tin: Thăm dò (Footprinting)
 
-> Môn: Nhập môn Bảo đảm và An ninh thông tin – ThS. Tô Nguyễn Nhật Quang – Trường ĐH Công nghệ Thông tin
-
 ## Nội dung bài học
 
 - Thăm dò (Footprinting / Reconnaissance)

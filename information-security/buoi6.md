@@ -1,7 +1,5 @@
 # Bài 4 – Các nguy cơ bảo mật trên hệ thống
 
-> Môn: An toàn mạng máy tính
-
 ## Nội dung bài học
 
 - Mục đích
